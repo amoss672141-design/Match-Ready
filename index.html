@@ -25,9 +25,6 @@ h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(26px,3.6vw,34px);margin-bot
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 header{background:var(--red);color:var(--on);padding-block:18px 26px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.hw{position:relative}.top{padding-right:56px}
-.dots{position:absolute;top:0;right:max(4vw,16px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--on);fill:currentColor}
-.dots:hover,.dots[aria-current=page]{background:rgba(255,255,255,.18)}
 .dnav{display:flex;align-items:center;gap:6px}
 .dnav button{background:rgba(128,128,128,.22);color:var(--on);border:0}
 .dnav b{font-weight:600;min-width:9.5em;text-align:center}
@@ -67,6 +64,9 @@ button.go{background:var(--red);color:var(--on);border-color:var(--red)}
 .frow{display:flex;gap:8px}.frow input{flex:1}.frow button{flex:none}
 .nm2{border:0;background:transparent;text-align:start;padding:4px 0;font-weight:500;min-height:44px}.nm2 small{display:block;color:var(--mute);font-size:14px}
 .ed{padding:10px 0;border-bottom:1px solid var(--line)}.ed .f{margin-top:6px}
+.fdrop{margin-top:16px;border-top:1px solid var(--line)}
+.fdrop summary{min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer;font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-size:22px;list-style-position:inside}
+.fdrop summary .note{font-family:Barlow,sans-serif;font-size:14px;font-weight:500}
 .blist{max-height:420px;overflow-y:auto;margin-top:10px;border-top:1px solid var(--line)}
 .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .br .nm{border:0;background:transparent;text-align:start;padding:4px 0;font-weight:600;min-height:44px}
@@ -79,7 +79,9 @@ button.go{background:var(--red);color:var(--on);border-color:var(--red)}
 .qt q::before,.qt q::after{color:var(--red)}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:16px}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
-#rshow{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rshow,#rsty{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tog{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+#arc.glow{transition:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{min-height:40px;padding:6px 12px;font-weight:500;font-size:15px;border-radius:999px}
 .meal{margin-top:18px}
@@ -92,6 +94,8 @@ button.go{background:var(--red);color:var(--on);border-color:var(--red)}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .seg button[aria-pressed=true]{background:var(--red);color:var(--on);border-color:var(--red)}
 .water .num{font-size:44px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;margin-top:10px}.wrow select{width:auto}
+@media(max-width:420px){.wrow{grid-template-columns:minmax(0,1fr) auto}}
 .wbar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 12px}
 .wbar i{display:block;height:100%;background:#2b7bd6}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -102,14 +106,24 @@ button.go{background:var(--red);color:var(--on);border-color:var(--red)}
 .warn{background:light-dark(#fff4d6,#3a2a08);color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:12px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .rules ul{padding-left:1.2em;margin:0}.rules li{margin-bottom:6px}
-#auth{position:fixed;inset:0;z-index:20;background:var(--red);color:var(--on);overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px}
-#auth[hidden]{display:none}
+#auth,#onb{position:fixed;inset:0;z-index:20;background:var(--red);color:var(--on);overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px}
+#auth[hidden],#onb[hidden]{display:none}
+#onb{z-index:19}
+#onb .chips button{min-height:40px}
+#obgoal{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
 .aubox{max-width:420px;margin:0 auto;display:grid;gap:18px;padding-top:6vh}
 .auhead{text-align:center}.auhead img{border-radius:18px;display:block;margin:0 auto 12px}.auhead h1{font-size:44px}.auhead p{margin:8px 0 0;opacity:.92}
 .aucard{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px;margin:0}
 .auerr{min-height:1.4em;margin:8px 0;color:var(--red);font-weight:600}
 .aulinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:10px}
 .lnk{border:0;background:transparent;color:var(--ink);text-decoration:underline;padding:6px 0;min-height:40px;font-weight:500}
+#tour{position:fixed;inset:0;z-index:30}#tour[hidden]{display:none}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.66);pointer-events:none;outline:3px solid var(--gold)}
+.tcard{position:fixed;left:16px;right:16px;max-width:400px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.tcard h3{margin:2px 0 6px}.tcard p{margin:0}
+.tstep{font-size:14px;color:var(--mute);font-weight:600}
+.tbtns{display:flex;align-items:center;gap:8px;margin-top:14px}.tbtns span{flex:1}
+@media(prefers-reduced-motion:no-preference){.tspot,.tcard{transition:top .25s,left .25s,width .25s,height .25s}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9}
 .toast[hidden]{display:none}.toast button{background:transparent;color:inherit;border-color:currentColor;min-height:36px}
 #status{font-size:14px;opacity:.9}
@@ -155,18 +169,18 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
 <body>
 <header>
  <div class="wrap hw">
-  <a href="#settings" class="dots" id="dots" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></a>
   <div class="top">
    <div><h1>Match Ready</h1><div id="status">Loading your log…</div></div>
-   <div class="dnav"><button id="prev" aria-label="Previous day">‹</button><b id="dlabel">Today</b><button id="next" aria-label="Next day">›</button><button id="tod">Today</button></div>
+   <div class="dnav"><button id="prev" aria-label="Previous day">‹</button><b id="dlabel">Today</b><button id="next" aria-label="Next day">›</button></div>
   </div>
   <div class="hero">
    <div class="ringbox">
     <svg viewBox="0 0 200 200" aria-hidden="true">
      <circle id="rout" cx="100" cy="100" r="97" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
-     <circle cx="100" cy="100" r="82" fill="var(--deep)"/>
-     <circle id="rtrack" cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16"/>
+     <circle id="rdisc" cx="100" cy="100" r="82" fill="var(--deep)"/>
+     <circle id="rtrack" cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16" pathLength="100" transform="rotate(-90 100 100)"/>
      <circle id="arc" cx="100" cy="100" r="82" fill="none" stroke="var(--gold)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/>
+     <circle id="rseg" cx="100" cy="100" r="82" fill="none" stroke="var(--red)" stroke-width="18" pathLength="100" stroke-dasharray="0.9 4.1" transform="rotate(-90 100 100)" style="display:none"/>
      <rect id="rl1" x="84" y="150" width="12" height="3" fill="var(--on)" opacity=".8"/><rect id="rl2" x="104" y="150" width="12" height="3" fill="var(--on)" opacity=".8"/>
     </svg>
     <div class="ringtxt"><div class="num" id="left">—</div><small id="leftl">calories left</small><small id="eaten"></small></div>
@@ -185,7 +199,7 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
  </div>
 </header>
 
-<nav class="tabs"><div class="wrap"><a href="#today">Today</a><a href="#calendar">Calendar</a><a href="#prep">Meal prep</a><a href="#weight">Weight</a><a href="#setup">My cut</a><a href="#rules">Cut rules</a></div></nav>
+<nav class="tabs"><div class="wrap"><a href="#today">Today</a><a href="#calendar">Calendar</a><a href="#prep">Meal prep</a><a href="#weight">Weight</a><a href="#setup">My cut</a><a href="#rules">Cut rules</a><a href="#settings">Settings</a></div></nav>
 
 <main class="wrap">
 <section id="s-today">
@@ -195,7 +209,7 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
    <div class="card">
     <h2>Log food</h2>
     <form id="ff" class="f">
-     <div class="wide"><label for="fname">Food and amount</label><div class="frow"><input id="fname" list="fl" placeholder="e.g. grilled chicken thigh" autocomplete="off"><button type="button" id="fcalc">Search</button></div><datalist id="fl"></datalist><div class="note" id="calcs" aria-live="polite">Type a food and press Search to look it up in the USDA database, or pick one from the food list below.</div><div id="ures" class="blist" hidden></div></div>
+     <div class="wide"><label for="fname">Food and amount</label><div class="frow"><input id="fname" list="fl" placeholder="e.g. grilled chicken thigh" autocomplete="off"><button type="button" id="fcalc">Search</button></div><datalist id="fl"></datalist><div class="note" id="calcs" aria-live="polite">Type any food or brand and press Search to look it up in millions of foods, or pick one from the food list below.</div><div id="ures" class="blist" hidden></div></div>
      <div><label for="fcal">Calories</label><input id="fcal" type="number" inputmode="decimal" min="0"></div>
      <div><label for="fp">Protein g</label><input id="fp" type="number" inputmode="decimal" min="0"></div>
      <div><label for="fc">Carbs g</label><input id="fc" type="number" inputmode="decimal" min="0"></div>
@@ -205,19 +219,19 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
      <div><label for="fm">Meal</label><select id="fm"></select></div>
      <div><button class="go" type="submit" style="width:100%">Add</button></div>
     </form>
-   </div>
-   <div class="card" style="margin-top:18px">
-    <h3>Food list <span class="note" id="bn"></span></h3>
+    <details class="fdrop" id="fdrop">
+     <summary>Food list <span class="note" id="bn"></span></summary>
     <input id="bq" type="search" placeholder="Search foods" aria-label="Search food list" autocomplete="off">
     <div class="chips" id="bcat"></div>
     <div id="blist" class="blist"></div>
     <p class="note" style="margin:8px 0 0">Approximate values, cooked where it applies. Tap a name to set the weight in grams or ounces, or Add to log one serving to the meal picked above. Tap any logged food to change its amount.</p>
+    </details>
    </div>
    <div id="log"></div>
   </div>
   <div style="display:grid;gap:18px;align-content:start">
    <div class="card">
-    <h3>Today's training</h3>
+    <h3 id="trainh">Today's training</h3>
     <div class="seg" id="seg"></div>
     <p class="note" id="segn"></p>
    </div>
@@ -226,6 +240,7 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
     <div><span class="num" id="wat">0</span> <span id="watg" class="note"></span></div>
     <div class="wbar"><i id="watb" style="width:0"></i></div>
     <div class="btns"><button data-w="8">+8 oz</button><button data-w="16">+16 oz</button><button data-w="32">+32 oz</button><button data-w="-8">−8</button></div>
+    <form id="wcf" class="wrow" novalidate><input id="wca" type="number" inputmode="decimal" min="0" step="any" placeholder="Custom amount" aria-label="Custom water amount"><select id="wcu" aria-label="Unit"><option value="oz">oz</option><option value="ml">ml</option><option value="cup">cups</option><option value="l">liters</option></select><button class="go" type="submit">Add</button><button type="button" id="wcsub">Remove</button></form>
     <p class="note">Stay hydrated through the cut. Dehydrating to make weight is banned and dangerous.</p>
    </div>
   </div>
@@ -267,7 +282,7 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
   <div class="card"><svg id="chart" role="img" aria-label="Weight over time with target and safe pace line"></svg><p class="note">Gold line: the fastest safe descent (1.5% of body weight per week). Dashed: your target class.</p></div>
   <div class="card">
    <form id="wf" class="f">
-    <div class="wide"><label for="wv">Morning weight for <span id="wday">today</span> (lb)</label><input id="wv" type="number" inputmode="decimal" step="0.1" min="50" max="400"></div>
+    <div class="wide"><label for="wv">Morning weight for <span id="wday">today</span> (lb)</label><input id="wv" type="number" inputmode="decimal" step="0.1" min="50" max="400" placeholder="50 to 400"></div>
     <div class="wide"><button class="go" type="submit" style="width:100%">Save weight</button></div>
    </form>
    <p class="note">Weigh in each morning after using the bathroom, before eating, in the same clothes.</p>
@@ -284,11 +299,12 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
    <div><label for="page">Age</label><input id="page" type="number" min="10" max="60" inputmode="numeric"></div>
    <div><label for="pft">Height ft</label><input id="pft" type="number" min="4" max="7" inputmode="numeric"></div>
    <div><label for="pin">Height in</label><input id="pin" type="number" min="0" max="11" inputmode="numeric"></div>
-   <div><label for="pstart">Current weight lb</label><input id="pstart" type="number" step="0.1" inputmode="decimal"></div>
+   <div><label for="pstart">Current weight lb</label><input id="pstart" type="number" step="0.1" inputmode="decimal" min="50" max="400"></div>
    <div><label for="pbf">Body fat % (optional)</label><input id="pbf" type="number" step="0.1" min="3" max="50" inputmode="decimal"></div>
+   <div><label for="pgoal">Goal</label><select id="pgoal"><option value="lose">Lose weight</option><option value="maintain">Maintain</option><option value="gain">Gain weight</option></select></div>
    <div><label for="pset">Weight classes</label><select id="pset"><option value="hs">High school (NFHS)</option><option value="girls">High school girls</option><option value="college">College (NCAA)</option><option value="custom">Custom</option></select></div>
    <div><label for="pcls">Target class lb</label><select id="pcls"></select></div>
-   <div><label for="ptarget">Target lb</label><input id="ptarget" type="number" step="0.1" inputmode="decimal"></div>
+   <div><label for="ptarget">Target lb</label><input id="ptarget" type="number" step="0.1" inputmode="decimal" min="50" max="400"></div>
    <div><label for="pwi">Weigh-in date</label><input id="pwi" type="date"></div>
    <div class="wide"><button class="go" type="submit">Save my cut</button> <span id="psaved" class="note"></span></div>
   </form>
@@ -315,12 +331,16 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
    <div class="btns"><button type="button" id="bkcopy">Copy backup</button><button type="button" id="bkload">Restore from box</button></div>
    <label for="bktext" style="margin-top:10px">Backup text</label><textarea id="bktext" rows="3" placeholder="Paste a backup here to restore it"></textarea>
    <p class="note" id="bkstat" aria-live="polite" style="margin:6px 0 0"></p></div>
+  <div class="card"><h3>Help</h3><p class="note" style="margin:0 0 10px">See the quick tour of the app again.</p><button type="button" id="treplay">Replay tutorial</button></div>
   <div class="card"><h3>Home ring</h3>
    <label>Ring shows</label>
    <div class="seg" id="rshow"><button type="button" data-rs="left">Calories left</button><button type="button" data-rs="eaten">Calories eaten</button><button type="button" data-rs="protein">Protein</button><button type="button" data-rs="water">Water</button></div>
+   <label style="margin-top:14px">Style</label>
+   <div class="seg" id="rsty"><button type="button" data-st="mat">Mat circle</button><button type="button" data-st="clean">Clean</button><button type="button" data-st="segments">Segments</button><button type="button" data-st="gauge">Gauge</button></div>
    <label style="margin-top:14px">Thickness</label>
    <div class="seg" id="rwid"><button type="button" data-rw="thin">Thin</button><button type="button" data-rw="normal">Medium</button><button type="button" data-rw="thick">Thick</button></div>
-   <div class="f" style="margin-top:14px"><div><label for="rcol">Ring color</label><input id="rcol" type="color"></div><div><button id="rcolx" type="button" style="width:100%">Use accent color</button></div><div><label class="chk" for="rmat"><input id="rmat" type="checkbox">Mat circle lines</label></div></div>
+   <div class="f" style="margin-top:14px"><div><label for="rcol">Ring color</label><input id="rcol" type="color"></div><div><button id="rcolx" type="button" style="width:100%">Use accent color</button></div></div>
+   <div class="tog"><label class="chk" for="rround"><input id="rround" type="checkbox">Rounded ends</label><label class="chk" for="rfill"><input id="rfill" type="checkbox">Dark center</label><label class="chk" for="rglow"><input id="rglow" type="checkbox">Glow</label></div>
    <p class="note" style="margin:10px 0 0">Changes show on the ring at the top of the screen.</p></div>
   <div class="card"><h3>Colors</h3><div id="pre"></div><div class="f"><div><label for="cmain">Main color</label><input id="cmain" type="color" value="#c8102e"></div><div><label for="cacc">Accent color</label><input id="cacc" type="color" value="#ffc72c"></div><div><button id="creset" type="button" style="width:100%">Reset colors</button></div></div><p class="note" style="margin:10px 0 0">Main color fills the header and buttons; accent colors the progress ring, bars and weigh-in day. In dark mode the main color is softened.</p></div>
   <div class="card"><h3>Appearance</h3><div class="seg" id="theme"><button data-m="auto">Match device</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div></div>
@@ -357,6 +377,38 @@ input[type=color]{padding:3px;height:48px;cursor:pointer}
    <div class="aulinks"><button type="button" id="auswap" class="lnk">New here? Create an account</button><button type="button" id="aureset" class="lnk">Forgot password?</button></div>
   </form>
   <p id="aubusy" class="aucard" hidden>Starting…</p>
+ </div>
+</div>
+<div id="onb" hidden>
+ <div class="aubox">
+  <div class="auhead"><h1>Set your goal</h1><p>Enter what you weigh now, then choose what you want to do.</p></div>
+  <form id="obf" class="aucard" novalidate>
+   <label for="obw">Current weight (lb)</label><input id="obw" type="number" inputmode="decimal" step="0.1" min="50" max="400" placeholder="50 to 400">
+   <div id="obq" hidden>
+    <label style="margin-top:16px">Do you want to lose, maintain or gain weight?</label>
+    <div class="seg" id="obgoal"><button type="button" data-g="lose">Lose</button><button type="button" data-g="maintain">Maintain</button><button type="button" data-g="gain">Gain</button></div>
+   </div>
+   <div id="obtw" hidden>
+    <label for="obt" id="obtl" style="margin-top:16px">Cut to (lb)</label><input id="obt" type="number" inputmode="decimal" step="0.1" min="50" max="400">
+    <div class="chips" id="obcls" aria-label="High school weight classes"></div>
+    <p class="note" style="margin:6px 0 0">Tap a weight class or type any weight from 50 to 400 lb.</p>
+   </div>
+   <div id="obrest" hidden>
+   <h3 style="margin-top:16px">For your daily calorie target</h3>
+   <div class="f"><div><label for="obsex">Sex</label><select id="obsex"><option value="m">Male</option><option value="f">Female</option></select></div><div><label for="obage">Age</label><input id="obage" type="number" inputmode="numeric" min="8" max="80"></div><div><label for="obft">Height ft</label><input id="obft" type="number" inputmode="numeric" min="3" max="7"></div><div><label for="obin">Height in</label><input id="obin" type="number" inputmode="numeric" min="0" max="11" value="0"></div><div class="wide"><label for="obwi">Weigh-in date</label><input id="obwi" type="date"></div></div>
+   <p id="oberr" class="auerr" aria-live="polite"></p>
+   <button type="submit" class="go" style="width:100%">Start tracking</button>
+   </div>
+  </form>
+ </div>
+</div>
+<div id="tour" hidden>
+ <div class="tspot" id="tspot"></div>
+ <div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="ttitle">
+  <p class="tstep" id="tstep"></p>
+  <h3 id="ttitle"></h3>
+  <p id="ttext"></p>
+  <div class="tbtns"><button type="button" id="tskip" class="lnk">Skip tour</button><span></span><button type="button" id="tback">Back</button><button type="button" class="go" id="tnext">Next</button></div>
  </div>
 </div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
@@ -776,13 +828,14 @@ function plan(k){
  const P=S.profile;if(!P)return null;
  const lw=latest(k),wt=lw?lw.w:P.start,t=day(k).type;
  const bmr=10*wt*0.4536+6.25*P.height*2.54-5*P.age+(P.sex==='f'?-161:5);
- const tdee=bmr*TYPES[t][1],left=Math.max(0,wt-P.target),dl=diff(k,P.weighIn),days=Math.max(1,dl);
- const need=left/(days/7),safe=wt*0.015,pace=Math.min(need,safe);
- const kcal=Math.max(bmr,tdee-Math.min(1000,pace*500));
+ const goal=P.goal||'lose',tdee=bmr*TYPES[t][1],dl=diff(k,P.weighIn),days=Math.max(1,dl);
+ let left=0,need=0,safe=0,kcal=Math.max(bmr,tdee);
+ if(goal==='lose'){left=Math.max(0,wt-P.target);need=left/(days/7);safe=wt*0.015;kcal=Math.max(bmr,tdee-Math.min(1000,Math.min(need,safe)*500))}
+ else if(goal==='gain'){left=Math.max(0,P.target-wt);need=left/(days/7);safe=Math.max(0.5,wt*0.005);kcal=tdee+Math.min(500,Math.min(need,safe)*500)}
  const prot=wt*0.9,fat=kcal*0.25/9,carb=Math.max(0,(kcal-prot*4-fat*9)/4);
  const minW=P.bf?wt*(1-P.bf/100)/(1-(P.sex==='f'?0.12:0.07)):null;
  const water=ST().water||Math.round(wt*0.5+(t==='rest'?0:t==='hard'?48:32));
- return{wt,bmr,tdee,left,dl,need,safe,kcal,prot,fat,carb,minW,water,t};
+ return{wt,bmr,tdee,left,dl,need,safe,kcal,prot,fat,carb,minW,water,t,goal};
 }
 const tot=k=>day(k).food.reduce((a,f)=>({cal:a.cal+f.cal,p:a.p+f.p,c:a.c+f.c,f:a.f+f.f}),{cal:0,p:0,c:0,f:0});
 
@@ -793,15 +846,17 @@ function renderHero(){
  $('dlabel').textContent=cur===t?'Today':cur===addDays(t,-1)?'Yesterday':fmt(cur);
  drawRing(p,T);
  if(!p){$('macros').innerHTML='';return}
- $('togo').textContent=p.left<=0?'On weight':n1(p.left)+' lb to go';
+ $('togo').textContent=p.goal==='maintain'?'Maintaining':p.left<=0?(p.goal==='gain'?'At your goal':'On weight'):n1(p.left)+(p.goal==='gain'?' lb to gain':' lb to go');
  $('togol').textContent=(latest(cur)?'Last weigh-in ':'Starting weight ')+n1(p.wt)+' lb · target '+n1(S.profile.target)+' lb';
  $('wi').textContent=p.dl<0?'Done':p.dl===0?'Today':p.dl+' days';
  $('wil').textContent='Weigh-in '+fmt(S.profile.weighIn);
- $('pace').textContent=p.left<=0?'Hold':n1(p.need)+' lb/wk';
- $('pacel').textContent='Needed · safe max '+n1(p.safe);
+ $('pace').textContent=p.goal==='maintain'||p.left<=0?'Hold':n1(p.need)+' lb/wk';
+ $('pacel').textContent=p.goal==='maintain'?'Keep weight steady':p.goal==='gain'?'Needed · steady max '+n1(p.safe):'Needed · safe max '+n1(p.safe);
  $('tgt').textContent=int(p.kcal);$('tgtl').textContent='Calories · '+TYPES[p.t][0].toLowerCase();
  const pl=$('pill');pl.className='pill';
- if(p.minW&&S.profile.target<p.minW-0.05){pl.className='pill bad';pl.textContent='Target is below your minimum weight of '+n1(p.minW)+' lb'}
+ if(p.goal==='maintain')pl.textContent='Maintaining: eat to your target';
+ else if(p.goal==='gain'){if(p.left<=0)pl.textContent='At your goal: eat to maintain';else if(p.dl<0)pl.textContent='Goal date has passed: update My cut';else if(p.need>p.safe+0.01){pl.className='pill bad';pl.textContent='Faster than a lean gain: give it more time'}else pl.textContent='On a steady pace'}
+ else if(p.minW&&S.profile.target<p.minW-0.05){pl.className='pill bad';pl.textContent='Target is below your minimum weight of '+n1(p.minW)+' lb'}
  else if(p.left<=0)pl.textContent='Making weight: eat to maintain';
  else if(p.dl<0)pl.textContent='Weigh-in date has passed: update My cut';
  else if(p.need>p.safe+0.01){pl.className='pill bad';pl.textContent='Too fast to cut safely: talk to your coach about a higher class'}
@@ -819,7 +874,7 @@ function renderLog(){
  $('seg').innerHTML=Object.entries(TYPES).map(([k,[l]])=>`<button data-t="${k}" aria-pressed="${d.type===k}">${l}</button>`).join('');
  const p=plan(cur);
  $('segn').textContent=p?'Estimated burn today: '+int(p.tdee)+' calories.':'Training load sets how much you burn.';
- $('wat').textContent=d.water;
+ $('wat').textContent=Math.round(d.water*10)/10;
  const wg=p?p.water:96;
  $('watg').textContent='of '+wg+' oz';$('watb').style.width=Math.min(100,d.water/wg*100)+'%';
  const mine=new Set();for(const k in S.days)for(const f of S.days[k].food)mine.add(f.name);
@@ -841,7 +896,7 @@ function draw(){
  if(!ws.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="15">Your weigh-ins will chart here</text>`;return}
  const k0=ws[0].k,kEnd=[ws[ws.length-1].k,P&&P.weighIn,addDays(k0,7)].filter(Boolean).sort().pop();
  const span=Math.max(1,diff(k0,kEnd));
- const safe=[];if(P){let w=ws[0].weight,k=k0;safe.push([k,w]);while(k<P.weighIn&&w>P.target){k=addDays(k,1);w=Math.max(P.target,w*(1-0.015/7));safe.push([k,w])}}
+ const safe=[];if(P&&(P.goal||'lose')==='lose'){let w=ws[0].weight,k=k0;safe.push([k,w]);while(k<P.weighIn&&w>P.target){k=addDays(k,1);w=Math.max(P.target,w*(1-0.015/7));safe.push([k,w])}}
  const vals=[...ws.map(d=>d.weight),...(P?[P.target]:[])];
  const lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
  const L=40,R=W-12,Tp=14,B=H-28;
@@ -860,7 +915,7 @@ function fillSetup(force){
  if(!force&&$('pf').contains(document.activeElement))return;
  const P=S.profile||{};
  $('psex').value=P.sex||'m';$('page').value=P.age||'';$('pft').value=P.height?Math.floor(P.height/12):'';$('pin').value=P.height?P.height%12:'';
- $('pstart').value=P.start||'';$('pbf').value=P.bf||'';$('pset').value=P.set||'hs';fillCls(P.target);$('ptarget').value=P.target||'';$('pwi').value=P.weighIn||'';
+ $('pstart').value=P.start||'';$('pbf').value=P.bf||'';$('pset').value=P.set||'hs';fillCls(P.target);$('ptarget').value=P.target||'';$('pwi').value=P.weighIn||'';$('pgoal').value=P.goal||'lose';
 }
 function fillCls(sel){const c=CLASSES[$('pset').value];$('pcls').innerHTML='<option value="">Choose</option>'+c.map(v=>`<option${v==sel?' selected':''}>${v}</option>`).join('');$('pcls').disabled=!c.length}
 
@@ -869,7 +924,6 @@ function render(){renderQuote();renderHero();if(!(edI>=0&&$('log').contains(docu
 function route(){
  const TABS=['today','calendar','prep','weight','setup','settings','rules'],h=(location.hash||'#today').slice(1),ok=TABS.includes(h)?h:'today';
  for(const s of TABS)$('s-'+s).hidden=s!==ok;
- if(ok==='settings')$('dots').setAttribute('aria-current','page');else $('dots').removeAttribute('aria-current');
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.hash==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(ok==='weight')renderWeight();if(ok==='calendar')renderCal();if(ok==='prep')renderPrep();
 }
@@ -935,47 +989,59 @@ $('fname').addEventListener('input',()=>{
   return}}
 });
 
-// USDA FoodData Central search. Get a free key at https://fdc.nal.usda.gov/api-key-signup and paste it here.
-// DEMO_KEY works for testing but allows only about 30 searches an hour.
-const USDA_KEY='DEMO_KEY';
+// Food search: the built-in list, Open Food Facts (free, millions of foods, no key needed)
+// and, if you add a free key from https://fdc.nal.usda.gov/api-key-signup, the USDA database too.
+const USDA_KEY='';
 let calcBusy=false,ures=[];
-const tidy=t=>{t=String(t||'').trim();if(t===t.toUpperCase())t=t.toLowerCase().replace(/(^|[\s,(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());return t};
+const tidy=t=>{t=String(t||'').trim();if(t&&t===t.toUpperCase())t=t.toLowerCase().replace(/(^|[\s,(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());return t};
+const fnum=v=>{const x=typeof v==='string'?parseFloat(v):v;return typeof x==='number'&&isFinite(x)&&x>=0?x:null};
+function fromOff(h){
+ const n=h.nutriments||{};
+ let k=fnum(n['energy-kcal_100g']);const p=fnum(n.proteins_100g),c=fnum(n.carbohydrates_100g),f=fnum(n.fat_100g);
+ if(k==null){const kj=fnum(n['energy-kj_100g']||n.energy_100g);if(kj!=null)k=kj/4.184}
+ if(k==null||p==null||c==null||f==null||k>900)return null;
+ let name=h.product_name;if(name&&typeof name==='object')name=name.en||Object.values(name)[0];
+ name=tidy(name);if(!name)return null;
+ const br=(Array.isArray(h.brands)?h.brands[0]:String(h.brands||'').split(',')[0])||'';
+ const sq=fnum(h.serving_quantity),g=sq&&sq>0&&sq<2000?sq:100;
+ return{n:name.slice(0,70),brand:tidy(br.replace(/^[a-z]{2}:/,'').replace(/-/g,' ')).slice(0,40),k,p,cb:c,f,g,l:(g===100&&!sq?'100 g':String(h.serving_size||Math.round(g)+' g')).slice(0,40),src:'Open Food Facts'};
+}
 function nutr(f,ids,nums){const x=(f.foodNutrients||[]).find(n=>ids.includes(n.nutrientId)||nums.includes(String(n.nutrientNumber)));return x&&typeof x.value==='number'?x.value:null}
 function fromUsda(f){
  const p=nutr(f,[1003],['203'])||0,c=nutr(f,[1005],['205'])||0,fat=nutr(f,[1004],['204'])||0;
  let k=nutr(f,[1008,2047,2048],['208','957','958']);if(k==null)k=4*p+4*c+9*fat;
  const unit=String(f.servingSizeUnit||'').toLowerCase();
  const g=f.servingSize>0&&(unit==='g'||unit==='grm'||unit==='ml'||unit==='mlt')?f.servingSize:100;
- const label=g===100&&!(f.servingSize>0)?'100 g':(f.householdServingFullText?tidy(f.householdServingFullText):Math.round(g)+' g');
- const brand=tidy(f.brandName||f.brandOwner||'');
- return{n:tidy(f.description).slice(0,70),brand:brand.slice(0,40),k,p,cb:c,f:fat,g,l:label.slice(0,40)};
+ return{n:tidy(f.description).slice(0,70),brand:tidy(f.brandName||f.brandOwner||'').slice(0,40),k,p,cb:c,f:fat,g,l:(f.householdServingFullText?tidy(f.householdServingFullText):Math.round(g)+' g').slice(0,40),src:'USDA'};
+}
+async function getJson(u,ms){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||9000);
+ try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}
 }
 function showRes(){
  const box=$('ures');
  if(!ures.length){box.hidden=true;box.innerHTML='';return}
  box.hidden=false;
- box.innerHTML=ures.map((F,i)=>{const s=per(F,F.g);return `<div class="br"><button type="button" class="nm" data-ui="${i}">${esc(F.n)}${F.brand?' · '+esc(F.brand):''}<small>${esc(F.l)} (${Math.round(F.g)} g) · ${Math.round(s.cal)} cal · P ${Math.round(s.p)} · C ${Math.round(s.c)} · F ${Math.round(s.f)}</small></button></div>`}).join('');
+ box.innerHTML=ures.map((F,i)=>{const s=per(F,F.g);return `<div class="br"><button type="button" class="nm" data-ui="${i}">${esc(F.n)}${F.brand?' · '+esc(F.brand):''}<small>${esc(F.l)} (${Math.round(F.g)} g) · ${Math.round(s.cal)} cal · P ${Math.round(s.p)} · C ${Math.round(s.c)} · F ${Math.round(s.f)} · ${esc(F.src||'Food list')}</small></button></div>`}).join('');
 }
 $('ures').addEventListener('click',e=>{const b=e.target.closest('[data-ui]');if(!b)return;const F=ures[b.dataset.ui];
  pick(F.n,{cal:F.k/100,p:F.p/100,c:F.cb/100,f:F.f/100},F.g,F.l,'g');ures=[];showRes();$('fq').focus();$('fq').select()});
 async function calc(){
  const q=$('fname').value.trim();if(!q){$('fname').focus();return false}
  if(calcBusy)return false;
- const local=FD.filter(F=>F.n.toLowerCase().includes(q.toLowerCase())).slice(0,5);
- calcBusy=true;$('fcalc').disabled=true;$('fcalc').textContent='Searching…';$('calcs').textContent='Searching the USDA food database…';
- try{
-  const u='https://api.nal.usda.gov/fdc/v1/foods/search?api_key='+encodeURIComponent(USDA_KEY)+'&pageSize=15&query='+encodeURIComponent(q.slice(0,120));
-  const r=await fetch(u);
-  if(r.status===429)throw{code:'rate'};
-  if(!r.ok)throw{code:'http'};
-  const j=await r.json();
-  ures=[...local.map(F=>({...F,brand:'Food list'})),...(j.foods||[]).map(fromUsda).filter(F=>F.n&&isFinite(F.k))].slice(0,18);
-  showRes();
-  $('calcs').textContent=ures.length?'Pick the closest match, then set your amount.':'No matches. Try fewer words, like "grilled chicken".';
- }catch(e){
-  ures=local.map(F=>({...F,brand:'Food list'}));showRes();
-  $('calcs').textContent=e&&e.code==='rate'?'Too many searches right now. Try again in a while, or enter the numbers yourself.':navigator.onLine===false?'You are offline. Pick from the food list, or enter the numbers yourself.':'Search did not work. Try again, or enter the numbers yourself.';
- }finally{calcBusy=false;$('fcalc').disabled=false;$('fcalc').textContent='Search'}
+ const ql=q.toLowerCase(),words=ql.split(/\s+/).filter(Boolean);
+ const local=FD.filter(F=>words.every(w=>F.n.toLowerCase().includes(w))).slice(0,6).map(F=>({...F,src:'Food list'}));
+ calcBusy=true;$('fcalc').disabled=true;$('fcalc').textContent='Searching…';$('calcs').textContent='Searching food databases…';
+ const jobs=[getJson('https://search.openfoodfacts.org/search?page_size=24&langs=en&fields=product_name,brands,nutriments,serving_size,serving_quantity&q='+encodeURIComponent(q.slice(0,120))).then(j=>(j.hits||[]).map(fromOff).filter(Boolean))];
+ if(USDA_KEY)jobs.push(getJson('https://api.nal.usda.gov/fdc/v1/foods/search?api_key='+encodeURIComponent(USDA_KEY)+'&pageSize=12&query='+encodeURIComponent(q.slice(0,120))).then(j=>(j.foods||[]).map(fromUsda).filter(F=>F.n&&isFinite(F.k))));
+ const got=await Promise.allSettled(jobs);
+ const online=got.flatMap(x=>x.status==='fulfilled'?x.value:[]);
+ const seen=new Set(),out=[];
+ for(const F of [...local,...got[1]&&got[1].status==='fulfilled'?got[1].value:[],...online]){const key=(F.n+'|'+F.brand).toLowerCase();if(seen.has(key))continue;seen.add(key);out.push(F)}
+ ures=out.slice(0,24);showRes();
+ const failed=got.every(x=>x.status==='rejected');
+ $('calcs').textContent=ures.length?(failed?'Only the built-in list could be searched right now. ':'')+'Pick the closest match, then set your amount.':failed?(navigator.onLine===false?'You’re offline. Pick from the food list, or enter the numbers yourself.':'Search isn’t responding. Try again, or enter the numbers yourself.'):'No matches. Try fewer or different words, like "chicken breast".';
+ calcBusy=false;$('fcalc').disabled=false;$('fcalc').textContent='Search';
  return false;
 }
 $('fcalc').addEventListener('click',calc);
@@ -1012,22 +1078,37 @@ $('log').addEventListener('click',e=>{
 $('log').addEventListener('change',e=>{if(e.target.id!=='eu')return;const q=num($('eq').value);$('eq').value=e.target.value==='oz'?n1(q/28.35):Math.round(q*28.35)});
 $('log').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='eq'){e.preventDefault();$('log').querySelector('[data-sv]').click()}if(e.key==='Escape'&&edI>=0){edI=-1;renderLog()}});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!ready())return;putDay(cur,{...day(cur),type:b.dataset.t});render()});
+const WTO={oz:1,ml:1/29.5735,cup:8,l:33.814};
+try{const u=localStorage.getItem('mr-wunit');if(WTO[u])$('wcu').value=u}catch(e){}
+$('wcu').addEventListener('change',()=>{try{localStorage.setItem('mr-wunit',$('wcu').value)}catch(e){}});
+function addWater(sign){
+ if(!ready())return;const a=num($('wca').value);
+ if(!(a>0&&a<=10000)){$('wca').focus();return}
+ const oz=a*WTO[$('wcu').value]*sign,k=cur,d=day(k);
+ putDay(k,{...d,water:Math.max(0,Math.round((d.water+oz)*10)/10)});$('wca').value='';render();
+ toast((sign>0?'Added ':'Removed ')+a+' '+$('wcu').selectedOptions[0].textContent+(sign>0?'':' of water'),()=>{const d2=day(k);putDay(k,{...d2,water:d.water});render()});
+}
+$('wcf').addEventListener('submit',e=>{e.preventDefault();addWater(1)});
+$('wcsub').addEventListener('click',()=>addWater(-1));
 document.querySelector('.water').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!ready())return;const d=day(cur);putDay(cur,{...d,water:Math.max(0,d.water+ +b.dataset.w)});render()});
-$('wf').addEventListener('submit',e=>{e.preventDefault();if(!ready())return;const w=num($('wv').value);if(w<50||w>400){$('wv').focus();return}putDay(cur,{...day(cur),weight:w});$('wv').blur();render();renderWeight()});
+$('wf').addEventListener('submit',e=>{e.preventDefault();if(!ready())return;const w=num($('wv').value);if(!(w>=50&&w<=400)){$('wv').focus();toast('Enter a weight from 50 to 400 lb.',null);return}putDay(cur,{...day(cur),weight:w});$('wv').blur();render();renderWeight()});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b||!ready())return;const k=b.dataset.wd,w=day(k).weight;putDay(k,{...day(k),weight:null});render();renderWeight();
  toast('Removed weight for '+fmt(k),()=>{putDay(k,{...day(k),weight:w});render();renderWeight()})});
 $('undo').addEventListener('click',()=>{if(!undoFn)return;$('toast').hidden=true;if(undoFn)undoFn();undoFn=null});
 $('pset').addEventListener('change',()=>fillCls());
 $('pcls').addEventListener('change',()=>{if($('pcls').value)$('ptarget').value=$('pcls').value});
 $('pf').addEventListener('submit',e=>{e.preventDefault();if(!ready())return;
- const P={kind:'profile',sex:$('psex').value,age:num($('page').value),height:num($('pft').value)*12+num($('pin').value),start:num($('pstart').value),bf:num($('pbf').value)||null,set:$('pset').value,target:num($('ptarget').value),weighIn:$('pwi').value};
+ const P={kind:'profile',sex:$('psex').value,age:num($('page').value),height:num($('pft').value)*12+num($('pin').value),start:num($('pstart').value),bf:num($('pbf').value)||null,set:$('pset').value,target:num($('ptarget').value),weighIn:$('pwi').value,goal:$('pgoal').value};
+ if(P.goal==='maintain'&&!P.target)P.target=P.start;
  const miss=[['page',P.age],['pft',P.height],['pstart',P.start],['ptarget',P.target],['pwi',P.weighIn]].find(([,v])=>!v);
  if(miss){$(miss[0]).focus();$('psaved').textContent='Fill in this field to get your plan.';return}
+ for(const[id,v]of[['pstart',P.start],['ptarget',P.target]])if(v<50||v>400){$(id).focus();$('psaved').textContent='Weights must be from 50 to 400 lb.';return}
+ if(P.goal==='lose'&&P.target>=P.start){$('ptarget').focus();$('psaved').textContent='To lose weight, the target must be below your current weight.';return}
+ if(P.goal==='gain'&&P.target<=P.start){$('ptarget').focus();$('psaved').textContent='To gain weight, the target must be above your current weight.';return}
  S.profile=P;save('profile',P);$('psaved').textContent='Saved.';render();location.hash='#today'});
 const go=k=>{cur=k;render()};
 $('prev').addEventListener('click',()=>go(addDays(cur,-1)));
 $('next').addEventListener('click',()=>go(addDays(cur,1)));
-$('tod').addEventListener('click',()=>go(today()));
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
 addEventListener('claude:export',e=>e.detail.setRows('#log',day(cur).food.map(f=>({Date:cur,Meal:f.meal,Food:f.name,Servings:String(f.q),Calories:String(Math.round(f.cal)),Protein:String(Math.round(f.p)),Carbs:String(Math.round(f.c)),Fat:String(Math.round(f.f))}))));
 
@@ -1140,9 +1221,18 @@ function renderQuote(){
 
 // Home ring: what it shows and how it looks
 const RW={thin:9,normal:16,thick:24};
-const RING=()=>({show:'left',width:'normal',color:null,mat:true,...(ST().ring||{})});
+const RING=()=>{const sv=ST().ring||{},r={show:'left',width:'normal',color:null,style:'mat',glow:false,round:true,fill:true,...sv};if(!sv.style&&sv.mat===false)r.style='clean';return r};
 function drawRing(p,T,live){
  const R={...RING(),...(live||{})},d=day(cur),w=RW[R.width]||16;
+ const sty=R.style,gauge=sty==='gauge',cap=R.round===false?'butt':'round';
+ for(const id of['arc','rtrack','rseg'])$(id).setAttribute('stroke-width',id==='rseg'?w+2:w);
+ for(const id of['rout','rl1','rl2'])$(id).style.display=sty==='mat'?'':'none';
+ $('rseg').style.display=sty==='segments'?'':'none';
+ $('rtrack').setAttribute('stroke-dasharray',gauge?'75 100':'100 0');
+ for(const id of['arc','rtrack','rseg'])$(id).setAttribute('transform',gauge?'rotate(135 100 100)':'rotate(-90 100 100)');
+ $('arc').setAttribute('stroke-linecap',cap);$('rtrack').setAttribute('stroke-linecap',cap);
+ $('rdisc').setAttribute('fill',R.fill===false?'none':'var(--deep)');
+ $('arc').classList.toggle('glow',!!R.glow);
  let pct=0,big='',lab='',sub='',over=false;
  if(R.show==='water'){const g=p?p.water:(ST().water||96);pct=d.water/g;big=String(d.water);lab='oz of water';sub='goal '+g+' oz'}
  else if(R.show==='protein'){
@@ -1154,10 +1244,9 @@ function drawRing(p,T,live){
   else{big=int(T.cal);lab='calories eaten'}
  }
  const col=over?'var(--on)':(hexOk(R.color)?R.color:'var(--gold)');
- $('arc').setAttribute('stroke-dasharray',Math.max(0,Math.min(100,pct*100))+' 100');
+ $('arc').setAttribute('stroke-dasharray',Math.max(0,Math.min(100,pct*100))*(gauge?.75:1)+' 100');
  $('arc').setAttribute('stroke',col);
- for(const id of['arc','rtrack'])$(id).setAttribute('stroke-width',w);
- for(const id of['rout','rl1','rl2'])$(id).style.display=R.mat?'':'none';
+ $('arc').style.filter=R.glow?'drop-shadow(0 0 5px '+col+')':'';
  $('left').textContent=big;$('leftl').textContent=lab;$('eaten').textContent=sub;
 }
 function renderRingSet(){
@@ -1165,7 +1254,8 @@ function renderRingSet(){
  document.querySelectorAll('#rshow [data-rs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rs===R.show));
  document.querySelectorAll('#rwid [data-rw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rw===R.width));
  if(document.activeElement!==$('rcol'))$('rcol').value=hexOk(R.color)?R.color:(hexOk(ST().acc)?ST().acc:DEF_ACC);
- $('rmat').checked=!!R.mat;
+ document.querySelectorAll('#rsty [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===R.style));
+ $('rglow').checked=!!R.glow;$('rround').checked=R.round!==false;$('rfill').checked=R.fill!==false;
 }
 const setRing=o=>setSetting({ring:{...RING(),...o}});
 $('rshow').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(b)setRing({show:b.dataset.rs})});
@@ -1173,7 +1263,10 @@ $('rwid').addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(
 $('rcol').addEventListener('input',()=>drawRing(plan(cur),tot(cur),{color:$('rcol').value}));
 $('rcol').addEventListener('change',()=>setRing({color:$('rcol').value}));
 $('rcolx').addEventListener('click',()=>setRing({color:null}));
-$('rmat').addEventListener('change',()=>setRing({mat:$('rmat').checked}));
+$('rsty').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)setRing({style:b.dataset.st})});
+$('rglow').addEventListener('change',()=>setRing({glow:$('rglow').checked}));
+$('rround').addEventListener('change',()=>setRing({round:$('rround').checked}));
+$('rfill').addEventListener('change',()=>setRing({fill:$('rfill').checked}));
 function renderSettings(){
  renderColors();renderAccount();renderRingSet();const s=ST();
  document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.theme));
@@ -1194,7 +1287,7 @@ function renderCal(){
  const ws=Object.keys(S.days).filter(k=>S.days[k].weight).sort();
  let start=ws[0]&&ws[0]<t?ws[0]:t;if(start>end)start=end;
  const total=Math.max(1,diff(start,end)),done=Math.min(total,Math.max(0,diff(start,t)));
- const lw=latest(t),cw=lw?lw.w:P.start,left=Math.max(0,cw-P.target);
+ const lw=latest(t),cw=lw?lw.w:P.start,left=Math.abs(cw-P.target);
  const wk=Math.floor(Math.max(0,dl)/7),dd=Math.max(0,dl)%7;
  const big=dl>0?dl:dl===0?'Today':'Done';
  const sub=dl>0?(dl===1?'day':'days')+' until weigh-in on '+fmt(end,{weekday:'long',month:'long',day:'numeric'}):dl===0?'Weigh-in is today. Good luck.':'Weigh-in was '+fmt(end)+'. Set your next one in My cut.';
@@ -1310,11 +1403,87 @@ function persist(){
  try{localStorage.setItem('wcut',v)}catch(e){}
  try{if(Pref)Pref.set({key:'wcut',value:v})}catch(e){}
 }
+// First-time setup: required right after signing in, before the app can be used
+const WMIN=50,WMAX=400;
+function showOnb(){
+ if(S.profile){$('onb').hidden=true;return}
+ $('onb').hidden=false;
+ if(!$('obwi').value){const d=new Date();d.setDate(d.getDate()+21);$('obwi').value=keyOf(d)}
+ $('obwi').min=today();
+ $('obcls').innerHTML=CLASSES.hs.map(v=>`<button type="button" data-oc="${v}">${v}</button>`).join('');
+ obStep();setTimeout(()=>$('obw').focus(),50);
+}
+let obGoal=null;
+function obStep(){
+ const w=num($('obw').value),ok=w>=WMIN&&w<=WMAX;
+ $('obq').hidden=!(ok||obGoal);$('obtw').hidden=!obGoal||obGoal==='maintain';$('obrest').hidden=!obGoal;
+ $('obtl').textContent=obGoal==='gain'?'Gain to (lb)':'Cut to (lb)';
+ document.querySelectorAll('#obgoal [data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===obGoal));
+}
+$('obw').addEventListener('input',obStep);
+$('obgoal').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;obGoal=b.dataset.g;$('oberr').textContent='';obStep();(obGoal==='maintain'?$('obage'):$('obt')).focus()});
+$('obcls').addEventListener('click',e=>{const b=e.target.closest('[data-oc]');if(!b)return;$('obt').value=b.dataset.oc;$('obt').focus()});
+$('obf').addEventListener('submit',e=>{
+ e.preventDefault();if(!ready())return;
+ const w=num($('obw').value),t=obGoal==='maintain'?w:num($('obt').value),age=num($('obage').value),ft=num($('obft').value),inch=num($('obin').value),wi=$('obwi').value;
+ const bad=(id,msg)=>{$('oberr').textContent=msg;$(id).focus()};
+ if(!(w>=WMIN&&w<=WMAX))return bad('obw','Enter your current weight, from '+WMIN+' to '+WMAX+' lb.');
+ if(!obGoal){$('oberr').textContent='Choose lose, maintain or gain.';return}
+ if(!(t>=WMIN&&t<=WMAX))return bad('obt','Enter your goal weight, from '+WMIN+' to '+WMAX+' lb.');
+ if(obGoal==='lose'&&!(t<w))return bad('obt','To lose weight, your goal should be below your current weight.');
+ if(obGoal==='gain'&&!(t>w))return bad('obt','To gain weight, your goal should be above your current weight.');
+ if(!(age>=8&&age<=80))return bad('obage','Enter your age.');
+ if(!(ft>=3&&ft<=7)||inch<0||inch>11)return bad('obft','Enter your height in feet and inches.');
+ if(!wi||wi<today())return bad('obwi','Pick a weigh-in date from today on.');
+ const P={kind:'profile',sex:$('obsex').value,age,height:ft*12+inch,start:w,bf:null,set:CLASSES.hs.includes(t)?'hs':'custom',target:t,weighIn:wi,goal:obGoal};
+ S.profile=P;save('profile',P);
+ const k=today();putDay(k,{...day(k),weight:w});
+ $('onb').hidden=true;$('oberr').textContent='';fillSetup(true);location.hash='#today';render();
+ setTimeout(startTour,300);
+});
+// First-visit tour of the home screen
+const TOUR=[
+ ['.ringbox','Your daily ring','This shows how many calories you have left today. It fills up as you log food. You can change what it tracks and how it looks in Settings.'],
+ ['.stats','Your goal at a glance','How far you are from your goal, days until weigh-in, the pace you need, and today\u2019s calorie target. The bars show protein, carbs and fat eaten so far.'],
+ ['.dnav','Change the day','Use the arrows to look back at earlier days or plan ahead.'],
+ ['.qt','Daily quote','A new line every day to keep you going.'],
+ ['#ff','Log food','Type any food or brand and press Search, pick a match, set the amount in grams, ounces or servings, then Add.'],
+ ['#fdrop','Food list','Open this to browse 365 common foods by group and add them with one tap.'],
+ ['#trainh','Today\u2019s training','Pick rest, practice, hard, lift or match. Harder days raise your calorie target.'],
+ ['.water','Water','Tap the quick buttons or type a custom amount in oz, ml, cups or liters. Your goal rises on training days.'],
+ ['nav.tabs','Everything else','Calendar plans your days and counts down to weigh-in. Meal prep builds meals that fit your target. Weight tracks your morning weigh-ins. My cut changes your goal. Cut rules covers what\u2019s safe.'],
+ ['nav.tabs a[href="#settings"]','Settings','Colors, dark mode, the ring, backups and your account live here. You can replay this tour from Settings any time.']
+];
+let tI=0;
+function tourEl(i){let el=document.querySelector(TOUR[i][0]);if(el&&TOUR[i][0]==='#trainh')el=el.closest('.card');if(el&&TOUR[i][0]==='#ff')el=el.closest('.card');return el}
+function tourShow(){
+ const el=tourEl(tI);if(!el){if(tI<TOUR.length-1){tI++;return tourShow()}return tourEnd()}
+ el.scrollIntoView({block:'center',behavior:'auto'});
+ requestAnimationFrame(()=>{
+  const b=el.getBoundingClientRect(),pad=6,sp=$('tspot'),c=$('tcard');
+  Object.assign(sp.style,{left:(b.left-pad)+'px',top:(b.top-pad)+'px',width:(b.width+pad*2)+'px',height:(b.height+pad*2)+'px'});
+  $('tstep').textContent=(tI+1)+' of '+TOUR.length;$('ttitle').textContent=TOUR[tI][1];$('ttext').textContent=TOUR[tI][2];
+  $('tback').hidden=tI===0;$('tnext').textContent=tI===TOUR.length-1?'Done':'Next';
+  const ch=c.offsetHeight,vh=innerHeight,below=b.bottom+pad+12;
+  c.style.top=(below+ch<vh-8?below:Math.max(8,b.top-pad-12-ch))+'px';
+  if(b.top-pad-12-ch<8&&below+ch>=vh-8)c.style.top=Math.max(8,vh-ch-12)+'px';
+  $('tnext').focus({preventScroll:true});
+ });
+}
+function startTour(){if(!$('auth').hidden||!$('onb').hidden)return;if(location.hash&&location.hash!=='#today')location.hash='#today';tI=0;$('tour').hidden=false;setTimeout(tourShow,60)}
+function tourEnd(){$('tour').hidden=true;if(!ST().tour)setSetting({tour:true});scrollTo(0,0)}
+function maybeTour(){if(S.profile&&!ST().tour)startTour()}
+$('tnext').addEventListener('click',()=>{if(tI>=TOUR.length-1)return tourEnd();tI++;tourShow()});
+$('tback').addEventListener('click',()=>{if(tI>0){tI--;tourShow()}});
+$('tskip').addEventListener('click',tourEnd);
+$('treplay').addEventListener('click',()=>{location.hash='#today';setTimeout(()=>{tI=0;$('tour').hidden=false;tourShow()},80)});
+addEventListener('keydown',e=>{if($('tour').hidden)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')$('tnext').click();else if(e.key==='ArrowLeft')$('tback').click()});
+addEventListener('resize',()=>{if(!$('tour').hidden)tourShow()});
 function boot(raw){
  mode='local';
  try{const s=JSON.parse(raw||'null');if(s&&s.days)S={settings:{},...s}}catch(e){}
  applyTheme();fillSetup(true);render();
- if(!S.profile&&!location.hash)location.hash='#setup';
+ showOnb();if(S.profile)setTimeout(maybeTour,300);
 }
 // Accounts: Firebase sign-in and cloud sync. Without a config in firebase-config.js the app saves on this phone only.
 let fbAuth=null,fdb=null,curUser=null,unsubs=[],metaIn=false,daysIn=false,localRaw=null;
@@ -1388,8 +1557,8 @@ async function cloudReady(){
   }
   hideAuth();applyTheme();fillSetup(true);render();
   if(moved)toast('Moved the log from this phone into your account',null);
-  if(!S.profile&&!location.hash)location.hash='#setup';
- }else{applyTheme();fillSetup(false);render()}
+  showOnb();if(S.profile)setTimeout(maybeTour,300);
+ }else{applyTheme();fillSetup(false);render();if(S.profile)$('onb').hidden=true}
 }
 function renderAccount(){
  const on=!!fbAuth;$('acct').hidden=!on;if(!on)return;
